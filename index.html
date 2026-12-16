@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  SEAN HO — PORTFOLIO (GitHub Pages)
+  HOW TO EDIT
+  • Text: search for "EDIT:" comments and change the words between tags.
+  • Photo: upload your photo to the repo as images/profile.jpg
+    (it shows "SH" until the photo exists).
+  • Links: replace href="#" with your real URL (GitHub, paper, etc.).
+  • New project card: copy a whole <article class="card"> ... </article>.
+  • New publication: copy a whole <div class="pub"> ... </div>.
+  • Colours: change the values in :root at the top of <style>.
+  • The demo code is at the bottom inside <script>. You don't need to
+    touch it to edit text. Example numbers in the demos are marked
+    "DEMO DATA" if you want to change them.
+  =====================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean Ho portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an applied chemistry student combining chemistry and data analytics. It has a blue hero, an about section with portrait, laboratory experience, project cards and interactive demos showing how input data becomes a decision in each project, publications and contact. Similar to a student research portfolio on GitHub Pages.">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f172a);--panel:light-dark(#f3f4f6,#111827);--card:light-dark(#ffffff,#1e293b);
+  --ink:light-dark(#1f2937,#e5e7eb);--soft:light-dark(#4b5563,#9ca3af);--head:light-dark(#1e3a8a,#93c5fd);
+  --link:light-dark(#2563eb,#60a5fa);--line:light-dark(#e5e7eb,#334155);
+  --nav:#1e3a8a;--blue:#2563eb;--indigo:#3b3fb6;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h2.title{font-size:clamp(30px,4vw,38px);color:var(--head);text-align:center;margin:0 0 32px;line-height:1.1}
+section{padding:clamp(48px,7vw,80px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+a{color:var(--link)}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============================ NAVIGATION ============================ -->
+<style>
+nav{position:sticky;top:0;z-index:10;background:var(--nav);color:#fff;padding:0 max(5vw,16px);box-shadow:0 2px 8px #0003}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
+nav b{font-size:20px;margin-right:auto}
+nav .links{display:flex;gap:20px;overflow-x:auto;padding-block:6px}
+nav .links a{color:#fff;text-decoration:none;font-size:15px;white-space:nowrap}
+nav .links a:hover,nav .links a:focus-visible{text-decoration:underline}
+</style>
+<nav>
+  <div class="wrap">
+    <b>Sean Ho</b>
+    <div class="links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<style>
+.hero{position:relative;background:linear-gradient(120deg,#2563eb,#3b3fb6);color:#fff;padding:0;overflow:hidden}
+.hero svg.art{position:absolute;inset:0;width:100%;height:100%}
+.hero .inner{position:relative;max-width:1100px;margin:0 auto;padding:clamp(80px,14vw,150px) max(5vw,16px)}
+.hero h1{font-size:clamp(40px,6vw,60px);line-height:1.05;margin:0 0 12px}
+.hero p{font-size:clamp(18px,2vw,22px);margin:0 0 28px;max-width:30em;color:#e0e7ff}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:6px;background:#fff;color:#1e3a8a;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+</style>
+<header class="hero" id="home">
+  <!-- Background illustration: molecules, a chromatogram and a neural network. Safe to delete. -->
+  <svg class="art" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#93c5fd" stroke-opacity=".35" stroke-width="2" fill="#bfdbfe" fill-opacity=".35">
+      <path d="M80 90 L160 60 L230 110 L300 70 M160 60 L150 150 L220 190 M230 110 L220 190" fill="none"/>
+      <circle cx="80" cy="90" r="16"/><circle cx="160" cy="60" r="20"/><circle cx="230" cy="110" r="14"/><circle cx="300" cy="70" r="12"/><circle cx="150" cy="150" r="13"/><circle cx="220" cy="190" r="18"/>
+    </g>
+    <g stroke="#c7d2fe" stroke-opacity=".25" stroke-width="1">
+      <path d="M700 200L820 150M700 200L820 250M700 200L820 350M700 300L820 150M700 300L820 250M700 300L820 350M700 400L820 150M700 400L820 250M700 400L820 350M820 150L940 270M820 250L940 270M820 350L940 270"/>
+    </g>
+    <g fill="#c7d2fe" fill-opacity=".45">
+      <circle cx="700" cy="200" r="14"/><circle cx="700" cy="300" r="14"/><circle cx="700" cy="400" r="14"/>
+      <circle cx="820" cy="150" r="14"/><circle cx="820" cy="250" r="14"/><circle cx="820" cy="350" r="14"/><circle cx="940" cy="270" r="16"/>
+    </g>
+    <path d="M620 560 C700 560 720 556 740 548 C752 470 762 470 774 548 C820 560 850 558 870 550 C884 420 896 420 910 550 C950 560 990 558 1010 552 C1018 510 1026 510 1034 552 C1080 560 1140 560 1200 560" fill="none" stroke="#a5f3fc" stroke-opacity=".5" stroke-width="3"/>
+    <g fill="#e0e7ff" fill-opacity=".25"><circle cx="1080" cy="120" r="22"/><circle cx="1130" cy="170" r="14"/><circle cx="1050" cy="190" r="12"/><circle cx="1110" cy="230" r="18"/></g>
+  </svg>
+  <div class="inner">
+    <!-- EDIT: name and one-line role -->
+    <h1>Sean Ho Yan Xian</h1>
+    <p>Applied Chemistry student combining analytical chemistry with data analytics and machine learning.</p>
+    <a class="btn" href="#about">Learn more</a>
+  </div>
+</header>
+
+<!-- ============================ ABOUT ============================ -->
+<style>
+.about{text-align:center}
+.photo{width:150px;height:150px;border-radius:50%;margin:0 auto 20px;overflow:hidden;background:linear-gradient(135deg,#2563eb,#3b3fb6);display:grid;place-items:center;color:#fff;font-size:48px;font-weight:700;box-shadow:0 4px 14px #0002}
+.photo img{width:100%;height:100%;object-fit:cover}.photo img+span{display:none}
+.about p{max-width:46em;margin:0 auto 14px;font-size:17px}
+.edu{display:inline-block;margin-top:10px;padding:14px 22px;background:var(--panel);border-radius:10px;text-align:left}
+.edu div{margin:2px 0}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <!-- EDIT: PHOTO — upload images/profile.jpg; "SH" shows until then -->
+    <div class="photo"><img src="images/profile.jpg" alt="Sean Ho" onerror="this.remove()"><span>SH</span></div>
+    <h2 class="title">About Me</h2>
+    <!-- EDIT: about paragraphs -->
+    <p>I am Sean Ho, a Diploma in Applied Chemistry (Pharmaceutical Science) student at Singapore Polytechnic. During my internship at HTX's CBRNE Centre of Expertise, I analysed illicit drugs and biological agents in an ISO/IEC 17025-accredited laboratory and built software to process the data those instruments produce.</p>
+    <p>I am interested in where chemistry meets data: turning raw instrument signals and images into reliable decisions. I explore this through LC-MS/MS data processing, computer vision for agriculture and machine learning on mass spectra.</p>
+    <div class="edu">
+      <!-- EDIT: education -->
+      <div><b>Diploma in Applied Chemistry (Pharmaceutical Science)</b>, Singapore Polytechnic · cGPA 3.85</div>
+      <div><b>GCI World Data Science Programme</b>, University of Tokyo (Matsuo-Iwasawa Lab) · Sep 2026 – present</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EXPERIENCE ============================ -->
+<style>
+.exp{background:var(--panel)}
+.job{background:var(--card);border-radius:10px;box-shadow:0 2px 10px #0000001a;padding:clamp(20px,3vw,32px)}
+.job h3{margin:0;font-size:22px}
+.job .meta{color:var(--soft);margin:4px 0 20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.cols h4{margin:0 0 8px;color:var(--head);font-size:17px}
+.cols ul{margin:0;padding-left:20px}
+.cols li{margin-bottom:6px}
+</style>
+<section class="exp" id="experience">
+  <div class="wrap">
+    <h2 class="title">Experience</h2>
+    <!-- EDIT: copy a whole <div class="job"> to add another role -->
+    <div class="job">
+      <h3>CBRNE Intern, HTX CBRNE Centre of Expertise</h3>
+      <div class="meta">Home Team Science &amp; Technology Agency · Mar 2026 – Aug 2026</div>
+      <div class="cols">
+        <div>
+          <h4>Analytical chemistry</h4>
+          <ul>
+            <li>Ran routine LC-MS/MS (tandem mass spectrometry) analysis of illicit drugs</li>
+            <li>Performed PCR and microarray assays for airborne and foodborne biological agents</li>
+            <li>Calibrated ion chromatography methods in an ISO/IEC 17025-accredited laboratory</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Data analytics</h4>
+          <ul>
+            <li>Built NarcoticQ, a Python tool that automates the processing and classification of LC-MS/MS narcotic screening results</li>
+            <li>Analysed test data for a detector evaluation project on illicit substance detection and wrote the final performance report</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROJECT CARDS ============================ -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px}
+.card{background:var(--card);border-radius:10px;box-shadow:0 2px 10px #0000001f;overflow:hidden;display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;background:#eef2ff}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:20px;line-height:1.3}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card .tag{font-size:13px;font-weight:600;color:var(--head)}
+.card a{margin-top:auto;padding-top:6px;text-decoration:none;font-weight:600}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <h2 class="title">My Projects</h2>
+    <div class="grid">
+
+      <!-- EDIT: PROJECT CARD -->
+      <article class="card">
+        <svg viewBox="0 0 300 160" aria-hidden="true">
+          <path d="M70 140 C74 112 96 106 104 110 L108 140Z" fill="#c9b79c"/>
+          <path d="M44 114 C52 80 108 72 134 92 C124 110 82 118 44 114Z" fill="#e7dcc8"/>
+          <path d="M180 140 C184 122 198 116 206 120 L208 140Z" fill="#c9b79c"/>
+          <path d="M164 124 C170 100 216 94 240 108 C228 122 196 128 164 124Z" fill="#e7dcc8"/>
+          <rect x="34" y="62" width="110" height="84" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <rect x="34" y="46" width="62" height="16" fill="#dc2626"/><text x="39" y="58" fill="#fff" font-size="11" font-family="Arial">fruiting</text>
+          <rect x="156" y="88" width="94" height="58" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+        </svg>
+        <div class="body">
+          <span class="tag">Silver Medal, IIICe 2026</span>
+          <h3>SpotShrooms: AI mushroom growth monitoring</h3>
+          <p>Co-developed a YOLOv11n object detection model that classifies oyster mushroom growth stages on a low-cost edge device, so growing conditions can be matched to each stage.</p>
+          <a href="#demo-spotshrooms">View Project</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <svg viewBox="0 0 300 160" aria-hidden="true">
+          <g fill="#2563eb"><rect x="40" y="90" width="8" height="50"/><rect x="80" y="40" width="8" height="100"/><rect x="120" y="110" width="8" height="30"/><rect x="160" y="70" width="8" height="70"/><rect x="200" y="120" width="8" height="20"/></g>
+          <g fill="#3b3fb6"><rect x="228" y="30" width="14" height="14"/><rect x="246" y="30" width="14" height="14" opacity=".3"/><rect x="264" y="30" width="14" height="14"/><rect x="228" y="48" width="14" height="14" opacity=".3"/><rect x="246" y="48" width="14" height="14"/><rect x="264" y="48" width="14" height="14" opacity=".3"/></g>
+          <path d="M30 140H220" stroke="#64748b" stroke-width="2"/>
+        </svg>
+        <div class="body">
+          <span class="tag">Kaggle CASMI competition · in progress</span>
+          <h3>CASMI: predicting molecular structure from MS/MS spectra</h3>
+          <p>Training a neural network to predict Morgan fingerprint bits from MS/MS spectra (QTOF and timsTOF data), then using the fingerprint to rank candidate structures.</p>
+          <a href="#demo-casmi">View Project</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <svg viewBox="0 0 300 160" aria-hidden="true">
+          <rect x="120" y="20" width="60" height="120" fill="#bfdbfe"/>
+          <path d="M20 140 C60 140 70 138 80 134 C88 100 94 100 102 134 C120 140 130 139 140 132 C148 40 156 40 164 132 C190 140 210 139 220 135 C226 110 232 110 238 135 C260 140 280 140 290 140" fill="none" stroke="#2563eb" stroke-width="3"/>
+          <rect x="200" y="20" width="84" height="24" rx="12" fill="#16a34a"/><text x="242" y="37" text-anchor="middle" fill="#fff" font-size="12" font-family="Arial">detected</text>
+        </svg>
+        <div class="body">
+          <span class="tag">HTX internship</span>
+          <h3>NarcoticQ: automated LC-MS/MS narcotic screening</h3>
+          <p>A Python-based tool that automates the processing and classification of LC-MS/MS narcotic screening results, replacing slow manual review of high-throughput sample batches.</p>
+          <a href="#demo-narcoticq">View Project</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DEMOS (shared styles) ============================ -->
+<style>
+.demos{background:var(--panel)}
+.demo{background:var(--card);border-radius:10px;box-shadow:0 2px 10px #0000001a;padding:clamp(18px,3vw,32px);margin-bottom:32px}
+.demo h3{margin:0 0 6px;font-size:24px;color:var(--head)}
+.demo>p{margin:0 0 18px;color:var(--soft);max-width:60em}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.steps span{background:var(--panel);border-radius:6px;padding:6px 12px;font-size:14px;font-weight:600}
+.steps span::after{content:" →";color:var(--soft)}
+.steps span:last-child::after{content:""}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.viz svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:8px}
+.ctl{display:flex;flex-direction:column;gap:14px}
+.ctl label{display:flex;flex-direction:column;font-size:15px;font-weight:600;gap:4px}
+.ctl label output{font-weight:400;color:var(--soft)}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:6px;border:2px solid var(--blue);background:transparent;color:var(--link);font-weight:600;cursor:pointer}
+.chips button.on,.chips button:hover{background:var(--blue);color:#fff}
+.chips button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.check{list-style:none;margin:0;padding:0}
+.check li{padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check li b{flex:none;width:52px;text-align:center;border-radius:4px;color:#fff;font-size:13px;padding:2px 0}
+.pass{background:var(--ok)}.fail{background:var(--bad)}.skip{background:#94a3b8}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:8px;color:#fff;font-size:18px;font-weight:700}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+</style>
+<section class="demos" id="demos">
+  <div class="wrap">
+    <h2 class="title">How the Projects Work</h2>
+
+    <!-- ===== Demo 1: SpotShrooms ===== -->
+    <div class="demo" id="demo-spotshrooms">
+      <h3>SpotShrooms: from camera frame to climate decision</h3>
+      <p>A camera image goes through the YOLOv11n detector, which boxes each mushroom and labels its growth stage. The most common stage sets the target humidity, and the live sensor reading decides whether to mist.</p>
+      <div class="steps"><span>Camera frame</span><span>YOLOv11n detection</span><span>Growth stage</span><span>Humidity target</span><span>Misting decision</span></div>
+      <div class="split">
+        <div class="viz"><svg id="ss-svg" viewBox="0 0 480 300" role="img" aria-label="Grow bag with detected mushrooms"></svg></div>
+        <div class="ctl">
+          <div><b>1. Choose a camera frame</b>
+            <div class="chips" id="ss-frames">
+              <button type="button" data-f="spawn">Spawn run</button>
+              <button type="button" data-f="pin" class="on">Pinning</button>
+              <button type="button" data-f="fruit">Fruiting</button>
+            </div></div>
+          <label for="ss-rh">2. Humidity sensor reading <output id="ss-rh-o"></output>
+            <input type="range" id="ss-rh" min="50" max="100" step="1" value="78"></label>
+          <ul class="check" id="ss-out"></ul>
+          <div class="verdict" id="ss-v"></div>
+        </div>
+      </div>
+      <p class="note">Simplified demo: the detections are drawn to show how the pipeline works, not live model output. Humidity targets are approximate values commonly used for oyster mushrooms.</p>
+    </div>
+
+    <!-- ===== Demo 2: CASMI ===== -->
+    <div class="demo" id="demo-casmi">
+      <h3>CASMI: from MS/MS spectrum to candidate structure</h3>
+      <p>The fragment peaks of an unknown compound are binned into a fixed-length vector. A neural network turns that vector into a probability for each fingerprint bit (each bit marks a chemical substructure). Bits above the threshold form the predicted fingerprint, which is compared with candidate molecules by Tanimoto similarity.</p>
+      <div class="steps"><span>MS/MS spectrum</span><span>Binned vector</span><span>Neural network</span><span>Fingerprint bits</span><span>Ranked candidates</span></div>
+      <div class="split">
+        <div class="viz"><svg id="ca-svg" viewBox="0 0 480 330" role="img" aria-label="Spectrum, binned vector and predicted fingerprint bits"></svg></div>
+        <div class="ctl">
+          <div><b>1. Choose an unknown spectrum</b>
+            <div class="chips" id="ca-specs">
+              <button type="button" data-s="0" class="on">Unknown 1</button>
+              <button type="button" data-s="1">Unknown 2</button>
+              <button type="button" data-s="2">Unknown 3</button>
+            </div></div>
+          <label for="ca-th">2. Bit probability threshold <output id="ca-th-o"></output>
+            <input type="range" id="ca-th" min="0.1" max="0.9" step="0.05" value="0.5"></label>
+          <div><b>3. Candidate ranking (Tanimoto similarity)</b>
+            <div id="ca-rank"></div></div>
+        </div>
+      </div>
+      <p class="note">Toy example: spectra, fingerprints and candidates are simulated with 24 bits to show the idea. Real Morgan fingerprints have thousands of bits.</p>
+    </div>
+
+    <!-- ===== Demo 3: NarcoticQ ===== -->
+    <div class="demo" id="demo-narcoticq">
+      <h3>NarcoticQ: from chromatogram peaks to a screening result</h3>
+      <p>For each compound, NarcoticQ checks the measured peaks against the reference library in five steps. A sample is reported as detected only when every check passes; some failures send it for analyst review as borderline instead.</p>
+      <div class="steps"><span>Peak data</span><span>Peak found</span><span>Retention time</span><span>Fragment co-elution</span><span>Ion ratio</span><span>Matrix blank</span><span>Result</span></div>
+      <div class="split">
+        <div class="viz"><svg id="nq-svg" viewBox="0 0 480 260" role="img" aria-label="Chromatogram with quantifier and qualifier peaks and the expected retention time window"></svg>
+          <div class="chips" id="nq-pre" style="margin-top:12px">
+            <button type="button" data-p="clean" class="on">Clear positive</button>
+            <button type="button" data-p="ratio">Ion ratio off</button>
+            <button type="button" data-p="tight">Ion ratio off, exact RT</button>
+            <button type="button" data-p="blank">Contaminated blank</button>
+          </div></div>
+        <div class="ctl">
+          <label for="nq-area">Quantifier peak area <output id="nq-area-o"></output><input type="range" id="nq-area" min="0" max="100000" step="1000"></label>
+          <label for="nq-rt">Retention time (min) <output id="nq-rt-o"></output><input type="range" id="nq-rt" min="3.9" max="4.5" step="0.01"></label>
+          <label for="nq-df">Qualifier RT offset (min) <output id="nq-df-o"></output><input type="range" id="nq-df" min="0" max="0.2" step="0.01"></label>
+          <label for="nq-ir">Ion ratio (qualifier ÷ quantifier) <output id="nq-ir-o"></output><input type="range" id="nq-ir" min="0.1" max="0.9" step="0.01"></label>
+          <label for="nq-bl">Matrix blank signal (% of sample) <output id="nq-bl-o"></output><input type="range" id="nq-bl" min="0" max="40" step="1"></label>
+        </div>
+      </div>
+      <ul class="check" id="nq-out" style="margin-top:18px"></ul>
+      <div class="verdict" id="nq-v"></div>
+      <p class="note">Example values for illustration (reference RT 4.20 min, reference ion ratio 0.45). These are not HTX data or method limits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RESEARCH ============================ -->
+<style>
+.pubs{max-height:420px;overflow-y:auto;padding:4px}
+.pub{background:var(--card);border-radius:10px;box-shadow:0 2px 10px #0000001a;padding:20px 24px;margin-bottom:18px}
+.pub h3{margin:0 0 6px;font-size:18px;line-height:1.4}
+.pub div{color:var(--soft);font-size:14px;margin-bottom:6px}
+.pub a{text-decoration:none;font-size:15px}
+</style>
+<section id="research">
+  <div class="wrap">
+    <h2 class="title">Research &amp; Publications</h2>
+    <div class="pubs">
+      <!-- EDIT: copy a whole <div class="pub"> to add one; replace # with the DOI link once published -->
+      <div class="pub">
+        <h3>SpotShrooms: edge-AI growth-stage monitoring for oyster mushroom cultivation (working title)</h3>
+        <div>Emerging Advances in Integrated Technology (EmAIT), UTHM · First-author manuscript in preparation</div>
+        <a href="#">Read More</a>
+      </div>
+      <div class="pub">
+        <h3>Silver Medal, International Innovation and Invention Competition (IIICe) 2026</h3>
+        <div>Universiti Tun Hussein Onn Malaysia · SpotShrooms selected among the top 12 teams to publish in EmAIT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<style>
+.contact{background:var(--nav);color:#fff;text-align:center}
+.contact h2.title{color:#fff}
+.contact p{max-width:36em;margin:0 auto 16px;color:#dbeafe;font-size:17px}
+.contact .links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+.contact .links a{color:#fff;border:2px solid #ffffff80;border-radius:6px;padding:10px 20px;text-decoration:none}
+footer{background:#172c6b;color:#bfdbfe;text-align:center;padding:16px;font-size:14px}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="title">Contact Me</h2>
+    <p>I'm open to opportunities in chemistry, data analytics and machine learning. Feel free to reach out.</p>
+    <!-- EDIT: email and links -->
+    <p><b>seanho9687@gmail.com</b></p>
+    <div class="links">
+      <a href="mailto:seanho9687@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/seanhoyanxian">LinkedIn</a>
+      <!-- EDIT: add your GitHub: <a href="https://github.com/YOURNAME">GitHub</a> -->
+    </div>
+  </div>
+</section>
+<footer>© 2026 Sean Ho Yan Xian</footer>
+
+<!-- ============================ DEMO CODE (no need to edit) ============================ -->
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* ---------- SpotShrooms ---------- */
+// DEMO DATA: mushrooms in each frame (x, y, size, detected stage)
+const FRAMES={
+  spawn:[{x:150,y:190,s:0,st:'spawn run'},{x:300,y:170,s:0,st:'spawn run'},{x:230,y:230,s:0,st:'spawn run'}],
+  pin:[{x:140,y:170,s:10,st:'pinning'},{x:200,y:200,s:9,st:'pinning'},{x:300,y:160,s:11,st:'pinning'},{x:340,y:220,s:8,st:'pinning'},{x:250,y:120,s:26,st:'fruiting'}],
+  fruit:[{x:160,y:150,s:34,st:'fruiting'},{x:310,y:130,s:38,st:'fruiting'},{x:240,y:220,s:30,st:'fruiting'},{x:360,y:220,s:10,st:'pinning'}]};
+// Approximate humidity targets (%RH) per stage
+const RH={'spawn run':[65,75],'pinning':[85,95],'fruiting':[85,90]};
+const COL={'spawn run':'#7c3aed','pinning':'#2563eb','fruiting':'#dc2626'};
+let frame='pin';
+function drawSS(){
+  const items=FRAMES[frame];let g=`<rect x="90" y="40" width="300" height="250" rx="40" fill="#e2e8f0"/><rect x="90" y="40" width="300" height="250" rx="40" fill="none" stroke="#94a3b8" stroke-width="3"/>`;
+  for(const m of items){
+    if(m.s===0){g+=`<ellipse cx="${m.x}" cy="${m.y}" rx="42" ry="20" fill="#fff" opacity=".9"/><ellipse cx="${m.x+14}" cy="${m.y-6}" rx="20" ry="10" fill="#f8fafc"/>`;}
+    else{const s=m.s;g+=`<path d="M${m.x-s*.2} ${m.y+s*.9} C${m.x-s*.15} ${m.y+s*.2} ${m.x+s*.15} ${m.y+s*.2} ${m.x+s*.2} ${m.y+s*.9}Z" fill="#c9b79c"/><path d="M${m.x-s} ${m.y+s*.3} C${m.x-s*.8} ${m.y-s*.6} ${m.x+s*.8} ${m.y-s*.6} ${m.x+s} ${m.y+s*.3} C${m.x+s*.4} ${m.y+s*.45} ${m.x-s*.4} ${m.y+s*.45} ${m.x-s} ${m.y+s*.3}Z" fill="#efe6d6" stroke="#cbbfa7"/>`;}
+    const w=m.s===0?96:m.s*2.3,h=m.s===0?52:m.s*1.9,bx=m.x-w/2,by=m.s===0?m.y-26:m.y-m.s*.85;
+    g+=`<rect x="${bx}" y="${by}" width="${w}" height="${h}" fill="none" stroke="${COL[m.st]}" stroke-width="2.5"/><rect x="${bx}" y="${by-16}" width="${m.st.length*7+10}" height="16" fill="${COL[m.st]}"/><text x="${bx+5}" y="${by-4}" fill="#fff" font-size="12" font-family="Arial">${m.st}</text>`;
+  }
+  $('ss-svg').innerHTML=g;
+  const counts={};items.forEach(m=>counts[m.st]=(counts[m.st]||0)+1);
+  const stage=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const [lo,hi]=RH[stage];const rh=+$('ss-rh').value;$('ss-rh-o').textContent=rh+'% RH';
+  const list=Object.entries(counts).map(([k,v])=>`${v} × ${k}`).join(', ');
+  $('ss-out').innerHTML=`<li><b class="pass">Detect</b><span>${items.length} objects found: ${list}</span></li><li><b class="pass">Stage</b><span>Most common stage: <strong>${stage}</strong></span></li><li><b class="pass">Target</b><span>Target humidity for ${stage}: about ${lo}–${hi}% RH</span></li>`;
+  const v=$('ss-v');
+  if(rh<lo){v.textContent=`Mist ON: ${rh}% is below the ${lo}% minimum`;v.style.background=css('--blue');}
+  else if(rh>hi){v.textContent=`Mist OFF and ventilate: ${rh}% is above ${hi}%`;v.style.background=css('--warn');}
+  else{v.textContent=`Hold: ${rh}% is within the target range`;v.style.background=css('--ok');}
+}
+$('ss-frames').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;frame=b.dataset.f;[...$('ss-frames').children].forEach(x=>x.classList.toggle('on',x===b));drawSS();});
+$('ss-rh').addEventListener('input',drawSS);
+drawSS();
+
+/* ---------- CASMI ---------- */
+// Seeded random numbers so the demo looks the same every time
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NB=24,CANDS=['Candidate A','Candidate B','Candidate C','Candidate D','Candidate E'];
+const FP=CANDS.map(()=>Array.from({length:NB},()=>rnd()<0.4?1:0)); // DEMO DATA: candidate fingerprints
+const TRUE=[1,3,0]; // which candidate each unknown spectrum really is
+const SPEC=TRUE.map(()=>Array.from({length:9},()=>[20+Math.floor(rnd()*270),0.1+rnd()*0.9])); // DEMO DATA: [m/z, intensity]
+const PROB=TRUE.map(t=>FP[t].map(b=>{const r=rnd();return b?(r<0.12?0.25+r:0.55+r*0.42):(r<0.1?0.55+r*2:0.05+r*0.35)}));
+let spec=0;
+function drawCA(){
+  const th=+$('ca-th').value;$('ca-th-o').textContent=th.toFixed(2);
+  const pk=SPEC[spec],p=PROB[spec],pred=p.map(x=>x>=th?1:0);
+  let g=`<text x="16" y="22" font-size="13" font-family="Arial" fill="currentColor" font-weight="700">MS/MS spectrum</text><line x1="16" y1="120" x2="464" y2="120" stroke="#94a3b8"/>`;
+  pk.forEach(([mz,it])=>{const x=16+mz/300*448;g+=`<line x1="${x}" y1="120" x2="${x}" y2="${120-it*86}" stroke="#2563eb" stroke-width="3"/>`;});
+  g+=`<text x="16" y="138" font-size="11" fill="#64748b" font-family="Arial">m/z 0</text><text x="464" y="138" font-size="11" fill="#64748b" text-anchor="end" font-family="Arial">300</text>`;
+  const bins=Array(20).fill(0);pk.forEach(([mz,it])=>{const i=Math.min(19,Math.floor(mz/15));bins[i]=Math.max(bins[i],it);});
+  g+=`<text x="16" y="164" font-size="13" font-family="Arial" fill="currentColor" font-weight="700">Binned vector (20 bins)</text>`;
+  bins.forEach((b,i)=>{g+=`<rect x="${16+i*22.4}" y="172" width="20" height="22" fill="#3b3fb6" fill-opacity="${0.08+b*0.92}"/>`;});
+  g+=`<text x="16" y="222" font-size="13" font-family="Arial" fill="currentColor" font-weight="700">Predicted fingerprint bits (outlined = above threshold)</text>`;
+  p.forEach((x,i)=>{const cx=16+(i%12)*37.3,cy=232+Math.floor(i/12)*44;g+=`<rect x="${cx}" y="${cy}" width="34" height="36" rx="4" fill="#2563eb" fill-opacity="${x}" stroke="${pred[i]?'#dc2626':'none'}" stroke-width="3"/><text x="${cx+17}" y="${cy+23}" text-anchor="middle" font-size="11" font-family="Arial" fill="${x>0.55?'#fff':'#334155'}">${x.toFixed(2)}</text>`;});
+  $('ca-svg').innerHTML=g;
+  const tan=FP.map((f,i)=>{let a=0,o=0;for(let k=0;k<NB;k++){a+=f[k]&pred[k];o+=f[k]|pred[k];}return{n:CANDS[i],t:o?a/o:0};}).sort((a,b)=>b.t-a.t);
+  $('ca-rank').innerHTML=tan.map((c,i)=>`<div style="display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:6px;font-size:14px"><span>${i===0?'<strong>':''}${c.n}${i===0?'</strong>':''}</span><span style="background:var(--panel);border-radius:4px;height:16px"><span style="display:block;height:100%;width:${(c.t*100).toFixed(0)}%;background:${i===0?'#16a34a':'#93c5fd'};border-radius:4px"></span></span><span>${c.t.toFixed(2)}</span></div>`).join('')+`<p class="note">Top match: <strong>${tan[0].n}</strong>. Moving the threshold changes which bits count, and can change the ranking.</p>`;
+}
+$('ca-specs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;spec=+b.dataset.s;[...$('ca-specs').children].forEach(x=>x.classList.toggle('on',x===b));drawCA();});
+$('ca-th').addEventListener('input',drawCA);
+drawCA();
+
+/* ---------- NarcoticQ ---------- */
+// DEMO DATA: reference values and tolerances (illustrative, not HTX limits)
+const REF={rt:4.20,ir:0.45,rtTol:0.10,tight:0.03,coTol:0.05,irTol:0.30,minArea:5000,blankMax:10};
+const PRE={clean:{area:60000,rt:4.21,df:0.01,ir:0.47,bl:2},ratio:{area:55000,rt:4.25,df:0.02,ir:0.70,bl:3},tight:{area:55000,rt:4.21,df:0.01,ir:0.70,bl:3},blank:{area:40000,rt:4.20,df:0.01,ir:0.44,bl:25}};
+const ids=['area','rt','df','ir','bl'];
+function setPre(k){const p=PRE[k];ids.forEach(i=>$('nq-'+i).value=p[i]);drawNQ();}
+function peak(x0,h){let d='';for(let x=3.8;x<=4.601;x+=0.005){const y=h*Math.exp(-((x-x0)**2)/(2*0.018**2));d+=(d?'L':'M')+(30+(x-3.8)/0.8*430).toFixed(1)+' '+(220-y).toFixed(1);}return d;}
+function drawNQ(){
+  const v={};ids.forEach(i=>v[i]=+$('nq-'+i).value);
+  $('nq-area-o').textContent=v.area.toLocaleString();$('nq-rt-o').textContent=v.rt.toFixed(2);$('nq-df-o').textContent=v.df.toFixed(2);$('nq-ir-o').textContent=v.ir.toFixed(2);$('nq-bl-o').textContent=v.bl+'%';
+  const X=x=>30+(x-3.8)/0.8*430,h=Math.min(170,v.area/100000*170);
+  let g=`<rect x="${X(REF.rt-REF.rtTol)}" y="30" width="${X(REF.rt+REF.rtTol)-X(REF.rt-REF.rtTol)}" height="190" fill="#bfdbfe" opacity=".6"/><line x1="${X(REF.rt)}" y1="30" x2="${X(REF.rt)}" y2="220" stroke="#1e3a8a" stroke-dasharray="4 4"/><text x="${X(REF.rt)+4}" y="44" font-size="12" font-family="Arial" fill="#1e3a8a">expected RT window</text><line x1="30" y1="220" x2="460" y2="220" stroke="#94a3b8"/>`;
+  g+=`<path d="${peak(v.rt,h)}" fill="none" stroke="#2563eb" stroke-width="3"/><path d="${peak(v.rt+v.df,h*v.ir)}" fill="none" stroke="#dc2626" stroke-width="3"/>`;
+  g+=`<text x="30" y="242" font-size="12" font-family="Arial" fill="#64748b">3.8 min</text><text x="460" y="242" font-size="12" font-family="Arial" fill="#64748b" text-anchor="end">4.6 min</text><text x="300" y="20" font-size="12" font-family="Arial" fill="#2563eb">— quantifier</text><text x="390" y="20" font-size="12" font-family="Arial" fill="#dc2626">— qualifier</text>`;
+  $('nq-svg').innerHTML=g;
+  const dRT=Math.abs(v.rt-REF.rt),dev=Math.abs(v.ir-REF.ir)/REF.ir;
+  const S=[
+    {n:'Peak found',ok:v.area>=REF.minArea,t:`Quantifier area ${v.area.toLocaleString()} vs minimum ${REF.minArea.toLocaleString()}`},
+    {n:'Retention time',ok:dRT<=REF.rtTol,t:`${v.rt.toFixed(2)} min is ${dRT.toFixed(2)} min from the reference (allowed ±${REF.rtTol.toFixed(2)})`},
+    {n:'Co-elution',ok:v.df<=REF.coTol,t:`Qualifier fragment elutes ${v.df.toFixed(2)} min after the quantifier (allowed ≤${REF.coTol.toFixed(2)})`},
+    {n:'Ion ratio',ok:dev<=REF.irTol,t:`Ratio ${v.ir.toFixed(2)} is ${(dev*100).toFixed(0)}% from the reference ${REF.ir} (allowed ±${REF.irTol*100}%)`},
+    {n:'Matrix blank',ok:v.bl<REF.blankMax,t:`Blank signal ${v.bl}% of the sample (must be below ${REF.blankMax}%)`}];
+  let res,why,col,stop=S.length;
+  if(!S[0].ok){res='Not detected';why='no peak above the minimum area';stop=1;}
+  else if(!S[1].ok){res='Not detected';why='retention time outside the window';stop=2;}
+  else if(!S[4].ok){res='Not detected';why='contaminated matrix blank, so the result cannot be trusted (hard fail)';}
+  else if(!S[2].ok){res='Borderline';why='fragments do not co-elute; needs analyst review';}
+  else if(!S[3].ok){if(dRT<=REF.tight){res='Borderline';why='ion ratio outside tolerance, but retention time is an exact match; needs analyst review';}else{res='Not detected';why='ion ratio outside tolerance';}}
+  else{res='Detected';why='all five checks passed';}
+  $('nq-out').innerHTML=S.map((s,i)=>`<li><b class="${i>=stop?'skip':s.ok?'pass':'fail'}">${i>=stop?'Skip':s.ok?'Pass':'Fail'}</b><span><strong>${i+1}. ${s.n}:</strong> ${s.t}</span></li>`).join('');
+  col=res==='Detected'?'--ok':res==='Borderline'?'--warn':'--bad';
+  const vd=$('nq-v');vd.textContent=`${res}: ${why}`;vd.style.background=css(col);
+}
+$('nq-pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('nq-pre').children].forEach(x=>x.classList.toggle('on',x===b));setPre(b.dataset.p);});
+ids.forEach(i=>$('nq-'+i).addEventListener('input',()=>{[...$('nq-pre').children].forEach(x=>x.classList.remove('on'));drawNQ();}));
+setPre('clean');
+}
+</script>
+</body>
+</html>
